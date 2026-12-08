@@ -1,0 +1,33 @@
+*.iml
+.gradle
+
+# 本机运维文档，不进远端
+/dev-docs/
+
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/.idea
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/.kotlin
+*.apk
+!/release/*.apk
+*.jks
+*.keystore
+keystore.properties
+
+
+branding/nairo-icon-1024.png
+
+# 第三方参考包，勿入库
+.ljapp/

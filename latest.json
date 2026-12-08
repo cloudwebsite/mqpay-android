@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "package": "com.mqpay.monitor",
+  "version_name": "1.4.10",
+  "version_code": 31,
+  "min_sdk": 24,
+  "tag": "v1.4.10",
+  "published_at": "2026-12-07T03:46:52Z",
+  "notes": "版本升至 1.4.10，并以干净历史发版。",
+  "force": false,
+  "mirrors": [
+    "https://gh-proxy.com/"
+  ],
+  "apk": {
+    "name": "mqpay-android-1.4.10-release.apk",
+    "size": 9802085,
+    "sha256": "0b2b665f80c600d7e2fbbf40407e94316729d9e8b18e53fd7c10c9cf67e86234",
+    "url": "https://github.com/cloudwebsite/mqpay-android/releases/download/v1.4.10/mqpay-android-1.4.10-release.apk"
+  }
+}
