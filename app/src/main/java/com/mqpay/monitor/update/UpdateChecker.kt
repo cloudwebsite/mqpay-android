@@ -1,5 +1,6 @@
 package com.mqpay.monitor.update
 
+import com.mqpay.monitor.network.HttpUserAgent.withAppUserAgent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -11,6 +12,7 @@ import javax.inject.Singleton
 @Singleton
 class UpdateChecker @Inject constructor() {
     private val client = OkHttpClient.Builder()
+        .withAppUserAgent()
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(10, TimeUnit.SECONDS)
         .build()

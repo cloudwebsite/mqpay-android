@@ -2,6 +2,7 @@ package com.mqpay.monitor.network
 
 import com.mqpay.monitor.bind.AppSigner
 import com.mqpay.monitor.data.local.BoundAccount
+import com.mqpay.monitor.network.HttpUserAgent.withAppUserAgent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
@@ -25,6 +26,7 @@ class HeartbeatWsClient @Inject constructor(
     private val identity: com.mqpay.monitor.bind.DeviceIdentity,
 ) {
     private val client = OkHttpClient.Builder()
+        .withAppUserAgent()
         .connectTimeout(12, TimeUnit.SECONDS)
         .readTimeout(0, TimeUnit.MILLISECONDS)
         .writeTimeout(12, TimeUnit.SECONDS)

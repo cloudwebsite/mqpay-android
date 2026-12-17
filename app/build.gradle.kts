@@ -58,8 +58,8 @@ android {
         applicationId = "com.mqpay.monitor"
         minSdk = 24
         targetSdk = 37
-        versionCode = 36
-        versionName = "1.4.15"
+        versionCode = 37
+        versionName = "1.4.16"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

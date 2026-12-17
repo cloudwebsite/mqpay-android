@@ -4,6 +4,7 @@ import com.mqpay.monitor.bind.AppBindConfig
 import com.mqpay.monitor.bind.AppSigner
 import com.mqpay.monitor.bind.DeviceIdentity
 import com.mqpay.monitor.data.local.BoundAccount
+import com.mqpay.monitor.network.HttpUserAgent.withAppUserAgent
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -19,6 +20,7 @@ class MqPayApiClient @Inject constructor(
     private val identity: DeviceIdentity,
 ) {
     private val client = OkHttpClient.Builder()
+        .withAppUserAgent()
         .connectTimeout(12, TimeUnit.SECONDS)
         .readTimeout(12, TimeUnit.SECONDS)
         .writeTimeout(12, TimeUnit.SECONDS)

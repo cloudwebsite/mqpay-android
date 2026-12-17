@@ -1,6 +1,7 @@
 package com.mqpay.monitor.update
 
 import android.content.Context
+import com.mqpay.monitor.network.HttpUserAgent.withAppUserAgent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -19,6 +20,7 @@ class UpdateDownloader @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     private val client = OkHttpClient.Builder()
+        .withAppUserAgent()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .build()

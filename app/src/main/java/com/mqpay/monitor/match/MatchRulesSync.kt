@@ -1,6 +1,7 @@
 package com.mqpay.monitor.match
 
 import com.mqpay.monitor.bind.BoundAccountRepository
+import com.mqpay.monitor.network.HttpUserAgent.withAppUserAgent
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okhttp3.OkHttpClient
@@ -16,6 +17,7 @@ class MatchRulesSync @Inject constructor(
 ) {
     private val mutex = Mutex()
     private val client = OkHttpClient.Builder()
+        .withAppUserAgent()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .build()
