@@ -1,20 +1,20 @@
 {
   "schema": 1,
   "package": "com.mqpay.monitor",
-  "version_name": "1.4.16",
-  "version_code": 37,
+  "version_name": "1.4.17",
+  "version_code": 38,
   "min_sdk": 24,
-  "tag": "v1.4.16",
-  "published_at": "2026-12-17T17:59:30Z",
-  "notes": "MqPay 监控端 v1.4.16：统一 HTTP/WS 请求 User-Agent 为桌面 Edge，版本升至 1.4.16。",
+  "tag": "v1.4.17",
+  "published_at": "2026-12-19T09:27:17Z",
+  "notes": "MqPay 监控端 v1.4.17：补支付宝店员通收款模板，匹配规则升至 v5。",
   "force": false,
   "mirrors": [
     "https://gh-proxy.com/"
   ],
   "apk": {
-    "name": "mqpay-android-1.4.16-release.apk",
+    "name": "mqpay-android-1.4.17-release.apk",
     "size": 9802461,
-    "sha256": "8014816c3bf16d6b0dd9114cf9729f3b5a3b4dc76548071c7a34b88dc18b3e5c",
-    "url": "https://github.com/cloudwebsite/mqpay-android/releases/download/v1.4.16/mqpay-android-1.4.16-release.apk"
+    "sha256": "52eea05198e5639c8fb697611af7ba7d3fe220822eebc93a90156a72b99a8aad",
+    "url": "https://github.com/cloudwebsite/mqpay-android/releases/download/v1.4.17/mqpay-android-1.4.17-release.apk"
   }
 }
