@@ -13,7 +13,7 @@ data class MatchVerdict(
     val amountHint: String? = null,
     val ignoreHit: String? = null,
     val matchHit: String? = null,
-    /** 命中的渠道模板 id（v4） */
+    /** 命中的渠道模板 id（v5 templates） */
     val templateId: String? = null,
 ) {
     object Status {

@@ -123,6 +123,20 @@ class PaymentHintParserTest {
     }
 
     @Test
+    fun captureAlipayDianyuantong() {
+        val v = PaymentHintParser.evaluate(
+            PaymentHintParser.Packages.ALIPAY,
+            "店员通",
+            "支付宝成功收款100.00元，点击查看。",
+            "支支付宝刚刚",
+        )
+        assertTrue(v.matched)
+        assertEquals(MatchVerdict.Status.MATCHED, v.status)
+        assertEquals("100.00", v.amountHint)
+        assertEquals("alipay_dianyuantong", v.templateId)
+    }
+
+    @Test
     fun rejectFriendChatSpoofAsPayment() {
         // 聊天标题 + 伪造收款正文：模板要求官方标题，不得入账
         val v = PaymentHintParser.evaluate(

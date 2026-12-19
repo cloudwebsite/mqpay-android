@@ -91,6 +91,15 @@ data class AppMatchRules(
                 contentContainsAny = listOf("通过扫码向你付款"),
                 moneyFrom = "content",
             ),
+            // 商家「店员通」：标题固定「店员通」，金额在正文「支付宝成功收款xx元」
+            MatchTemplate(
+                id = "alipay_dianyuantong",
+                channel = "alipay",
+                pkg = "com.eg.android.AlipayGphone",
+                titleEquals = listOf("店员通"),
+                contentContainsAny = listOf("成功收款"),
+                moneyFrom = "content",
+            ),
             MatchTemplate(
                 id = "wechat_pay",
                 channel = "wechat",
@@ -126,7 +135,7 @@ data class AppMatchRules(
         )
 
         val DEFAULT: AppMatchRules = AppMatchRules(
-            version = 4,
+            version = 5,
             watchPackages = mapOf(
                 "wechat" to "com.tencent.mm",
                 "alipay" to "com.eg.android.AlipayGphone",
@@ -174,11 +183,11 @@ data class AppMatchRules(
         )
 
         /**
-         * 与服务端 [matchRulesNeedV4Reset] 对齐：旧版缓存不得再作为生效规则。
+         * 与服务端 [matchRulesNeedV4Reset] 对齐：旧版缓存不得再作为生效规则（含缺店员通的 v4）。
          * 注意：fromJson 在缺 templates 字段时会回填内置模板，故「缺 templates」必须看原始 JSON。
          */
         fun needsV4Reset(raw: String, rules: AppMatchRules): Boolean {
-            if (rules.version in 1 until 4) return true
+            if (rules.version in 1 until 5) return true
             val obj = runCatching {
                 val root = JSONObject(raw.trim())
                 root.optJSONObject("rules") ?: root

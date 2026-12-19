@@ -46,7 +46,7 @@ class MatchRulesStore @Inject constructor(
 
     fun cachedVersion(): Int = current().version
 
-    /** 清掉本地云端缓存，回落 App 内置 DEFAULT（当前为 v4）。 */
+    /** 清掉本地云端缓存，回落 App 内置 DEFAULT（当前为 v5）。 */
     fun clearToBuiltin() {
         prefs.edit().clear().apply()
         _snapshot.value = MatchRulesSnapshot(rules = AppMatchRules.DEFAULT, fromServer = false)

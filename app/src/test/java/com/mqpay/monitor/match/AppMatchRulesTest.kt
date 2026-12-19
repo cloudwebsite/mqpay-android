@@ -53,9 +53,19 @@ class AppMatchRulesTest {
     }
 
     @Test
-    fun needsV4Reset_falseForDefaultV4() {
+    fun needsV4Reset_whenVersionIs4() {
+        // v4 缺店员通模板，须升到 v5 默认
         val raw = """
             {"version":4,"ignore_keywords":["提现到账"],"templates":[{"id":"t1","channel":"wechat","pkg":"com.tencent.mm","title_equals":["微信收款助手"]}]}
+        """.trimIndent()
+        val rules = AppMatchRules.fromJson(raw)
+        assertTrue(AppMatchRules.needsV4Reset(raw, rules))
+    }
+
+    @Test
+    fun needsV4Reset_falseForDefaultV5() {
+        val raw = """
+            {"version":5,"ignore_keywords":["提现到账"],"templates":[{"id":"t1","channel":"wechat","pkg":"com.tencent.mm","title_equals":["微信收款助手"]}]}
         """.trimIndent()
         val rules = AppMatchRules.fromJson(raw)
         assertFalse(AppMatchRules.needsV4Reset(raw, rules))
